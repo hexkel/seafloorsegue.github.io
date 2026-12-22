@@ -21,3 +21,26 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
     });
 });
 
+
+const header = document.querySelector("header");
+const headerBottom = document.querySelector(".header-bottom");
+
+function scaleHeaderBottom() {
+    // Reset scale before measuring
+    headerBottom.style.transform = "scale(1)";
+
+    // Get the available width and natural width
+    const availableWidth = header.clientWidth - 32; // Account for header padding
+    const contentWidth = headerBottom.scrollWidth;
+
+    // Calculate scale, never enlarging beyond original size
+    const scale = Math.min(1, availableWidth / contentWidth);
+
+    headerBottom.style.transform = `scale(${scale})`;
+}
+
+const observer = new ResizeObserver(scaleHeaderBottom);
+observer.observe(header);
+
+scaleHeaderBottom();
+
