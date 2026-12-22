@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>seafloorsegueSMP</title>
+
+    <link rel="stylesheet" href="stylemc.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-top">
+            <a class="back-button" href="../index.html">⬅︎Back</a>
+        </div>
+
+        <div class="header-bottom">
+            <div class="logo">seafloorsegueSMP</div>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a class="active" href="join.html">Join</a>
+                <a href="https://map.seafloorsegue.net" target="_blank" rel="noopener noreferrer">Map</a>
+                <a href="leaderboards.html">Leaderboards</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>How to Join</h1>
+
+        <div class="line-break"></div>
+
+        <ol>
+            <li><a href="https://prismlauncher.org/download/" target="_blank" rel="noopener noreferrer">Download Prism Launcher.</a></li>
+            <li>Open it and sign in to your Microsoft account. <span>(you must own <i>Minecraft: Java Edition)</i></span></li>
+            <li>Click "Add Instance" in the top left.</li>
+            <li>Go to "Import from zip", paste the following into the field, then hit "OK":
+                <div class="copy-box">
+                    <code id="server-modpack">https://seafloorsegue.net/download/seafloorsegueSMP.mrpack</code>
+                    <button class="copy-btn" data-copy="server-modpack">Copy</button>
+                </div>
+            </li>
+            <li>You'll get a warning about <i>weatherglass</i>. Tick the box for trusting me then hit "OK".</li>
+            <li>After downloading, <b>you're done!</b> Open the game with the "Launch" button or by double-clicking.
+                <span>(optional: right-click the instance, select "Create Shortcut", and put somewhere convenient)</span>
+            </li>
+            <li>The server will appear in Multiplayer. Tell me your <i>Java Edition</i> username to be whitelisted.</li>
+        </ol>
+
+        <div class="line-break"></div>
+        <div class="line-break"></div>
+
+        <h1>(optional) Distant Horizons Fix</h1>
+
+        <div class="line-break"></div>
+
+        <ol>
+            <li>In Prism Launcher, right-click the instance and select "Edit".</li>
+            <li>Go to "Settings", then the "Java" tab.</li>
+            <li>Tick the box for "Java Arguments" then paste the following into the field:
+                <div class="copy-box">
+                    <code id="java-args">-XX:+UseZGC -XX:+ZGenerational</code>
+                    <button class="copy-btn" data-copy="java-args">Copy</button>
+                </div>
+            </li>
+            <li>Select "Close" in the bottom right and you're done!</li>
+        </ol>
+    </main>
+
+</body>
+</html>

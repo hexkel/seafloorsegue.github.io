@@ -79,8 +79,19 @@ body {
 
 .content-section {
     display: none;
+    transition: opacity 400ms ease,
 }
 
 .content-section.active {
     display: block;
+}
+
+a {
+    color: var(--text);
+    transition: color 400ms ease;
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
 }
