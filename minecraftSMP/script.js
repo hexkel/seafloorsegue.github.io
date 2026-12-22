@@ -1,4 +1,4 @@
-document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((button) => {
+document.querySelectorAll(".copy-btn").forEach((button) => {
     button.addEventListener("click", async () => {
         const targetId = button.dataset.copy;
         if (!targetId) return;
@@ -10,6 +10,7 @@ document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((button) => {
             await navigator.clipboard.writeText(text);
 
             button.textContent = "Copied!";
+
             setTimeout(() => {
                 button.textContent = "Copy";
             }, 2000);
@@ -19,3 +20,4 @@ document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((button) => {
         }
     });
 });
+
