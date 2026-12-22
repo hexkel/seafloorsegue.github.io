@@ -1,6 +1,6 @@
 {
-  "name": "seafloorsegue.net",
-  "short_name": "seafloorsegue",
+  "name": "seafloorsegue",
+  "short_name": "sfs",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
