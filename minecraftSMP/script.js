@@ -21,26 +21,26 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
     });
 });
 
-
-const header = document.querySelector("header");
 const headerBottom = document.querySelector(".header-bottom");
+const nav = document.querySelector("nav");
 
 function scaleHeaderBottom() {
-    // Reset scale before measuring
     headerBottom.style.transform = "scale(1)";
 
-    // Get the available width and natural width
-    const availableWidth = header.clientWidth - 32; // Account for header padding
-    const contentWidth = headerBottom.scrollWidth;
-
-    // Calculate scale, never enlarging beyond original size
-    const scale = Math.min(1, availableWidth / contentWidth);
+    const headerRect = headerBottom.getBoundingClientRect();
+    const navRect = nav.getBoundingClientRect();
+    const rightInset = 16;
+    const rightLimit = document.documentElement.clientWidth - rightInset;
+    const navRightFromOrigin = navRect.right - headerRect.left;
+    const availableWidthFromOrigin = rightLimit - headerRect.left;
+    const scale = Math.min(1, availableWidthFromOrigin / navRightFromOrigin);
 
     headerBottom.style.transform = `scale(${scale})`;
+    headerBottom.style.transformOrigin = "left bottom";
 }
 
 const observer = new ResizeObserver(scaleHeaderBottom);
-observer.observe(header);
-
+observer.observe(headerBottom);
+observer.observe(nav);
+window.addEventListener("resize", scaleHeaderBottom);
 scaleHeaderBottom();
-

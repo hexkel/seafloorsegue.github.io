@@ -19,12 +19,10 @@ body {
 
 /* Header */
 header {
-    /* background-color: #222; */
     background-image: url(banner.png);
     background-size: cover;
     background-position: center;
     color: white;
-    padding: 16px;
 
     display: flex;
     flex-direction: column;
@@ -32,9 +30,10 @@ header {
 }
 
 .header-top {
+    padding: 16px;
     display: flex;
-    align-items: stretch;
     justify-content: flex-start;
+    align-items: stretch;
 }
 
 .back-button {
@@ -43,11 +42,18 @@ header {
 }
 
 .header-bottom {
+    width: 100%;
+    max-width: 800px;
+    margin: auto;
+    padding: 16px;
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    margin-top: 12rem;
+    margin-top: 192px;
+
+    box-sizing: border-box;
     transform-origin: left center;
 }
 
@@ -65,10 +71,9 @@ nav {
     display: flex;
     flex-wrap: nowrap;
     flex-shrink: 0;
-    /*gap: 10px;*/
-    /* border: 0.1rem solid #555; */
-    background-color: rgba(0, 0, 0, 0.7);
     transform-origin: left center;
+    background-color: rgba(0, 0, 0, 0.7);
+    
 }
 
 nav a {
@@ -76,17 +81,12 @@ nav a {
     text-decoration: none;
     font-weight: normal;
     font-style: normal;
+
     padding: 10px 32px;
-    /* padding: 0.6rem;
-    width: 9rem;
-    text-align: center; */
-    /* border-radius: 5px; */
-    /* background-color: rgba(0, 0, 0, 0.7); */
     transition: background-color 0.2s;
 }
 
 nav a:hover {
-    background-color: rgba(77, 77, 77, 0.7);
     background: linear-gradient(
         to bottom, 
         rgba(77, 77, 77, 0.7), 
@@ -95,7 +95,6 @@ nav a:hover {
 }
 
 nav a.active {
-    /* background-color: rgba(72, 170, 255, 0.9); */
     background: linear-gradient(
         to bottom, 
         rgba(0, 85, 159, 0.9), 
@@ -108,16 +107,7 @@ main {
     max-width: 800px;
     margin: auto;
     padding: 16px;
-    /* filter: drop-shadow(0 7px 10px rgba(0, 0, 0, 1)); */
-    /* background-color: rgba(0, 0, 0, 0.4); */
-    /* background-image: url('https://minecraft.wiki/images/Menu_background_Programmer.png'); */
 }
-
-/* section {
-    background-color: white;
-    padding: 30px;
-    border-radius: 8px;
-} */
 
 .line-break {
     display: block;
@@ -195,7 +185,7 @@ li::marker {
     }
 
     nav {
-        flex-wrap: wrap;
-        justify-content: center;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
     }
 }
