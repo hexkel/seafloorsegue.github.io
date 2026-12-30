@@ -19,6 +19,7 @@ body {
 
 /* Header */
 header {
+    position: relative;
     background-image: url(banner.png);
     background-size: cover;
     background-position: center;
@@ -27,9 +28,14 @@ header {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    height: 314px;
 }
 
 .header-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
     padding: 16px;
     display: flex;
     justify-content: flex-start;
@@ -42,8 +48,13 @@ header {
 }
 
 .header-bottom {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
     width: 100%;
     max-width: 800px;
+    /* min-height: 98px; */
     margin: auto;
     padding: 16px;
 
@@ -51,7 +62,7 @@ header {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    margin-top: 192px;
+    /* margin-top: 192px; */
 
     box-sizing: border-box;
     transform-origin: left center;
@@ -69,7 +80,8 @@ header {
 /* Horizontal Navigation */
 nav {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    justify-content: center;
     flex-shrink: 0;
     transform-origin: left center;
     background-color: rgba(0, 0, 0, 0.7);
@@ -181,7 +193,7 @@ li::marker {
 @media (max-width: 600px) {
     header {
         flex-direction: column;
-        gap: 20px;
+        /* gap: 16px; */
     }
 
     nav {

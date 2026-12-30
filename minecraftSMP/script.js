@@ -23,24 +23,36 @@ document.querySelectorAll(".copy-btn").forEach((button) => {
 
 const headerBottom = document.querySelector(".header-bottom");
 const nav = document.querySelector("nav");
+const main = document.querySelector("main");
 
 function scaleHeaderBottom() {
-    headerBottom.style.transform = "scale(1)";
-
-    const headerRect = headerBottom.getBoundingClientRect();
-    const navRect = nav.getBoundingClientRect();
-    const rightInset = 16;
-    const rightLimit = document.documentElement.clientWidth - rightInset;
-    const navRightFromOrigin = navRect.right - headerRect.left;
-    const availableWidthFromOrigin = rightLimit - headerRect.left;
-    const scale = Math.min(1, availableWidthFromOrigin / navRightFromOrigin);
+    const mainRect = main.getBoundingClientRect();
+    const mainPaddingRight = parseFloat(getComputedStyle(main).paddingRight);
+    const rightLimit = mainRect.right - mainPaddingRight;
+    const navLeft = headerBottom.offsetLeft + nav.offsetLeft;
+    const availableWidth = rightLimit - navLeft;
+    const navWidth = nav.offsetWidth;
+    const scale = Math.min(1, availableWidth / navWidth);
 
     headerBottom.style.transform = `scale(${scale})`;
-    headerBottom.style.transformOrigin = "left bottom";
+    headerBottom.style.transformOrigin = `${nav.offsetLeft}px bottom`;
 }
 
-const observer = new ResizeObserver(scaleHeaderBottom);
+let scaleFrame = 0;
+
+function scheduleScaleHeaderBottom() {
+    cancelAnimationFrame(scaleFrame);
+    scaleFrame = requestAnimationFrame(() => {
+        scaleFrame = 0;
+        scaleHeaderBottom();
+    });
+}
+
+const observer = new ResizeObserver(scheduleScaleHeaderBottom);
 observer.observe(headerBottom);
 observer.observe(nav);
-window.addEventListener("resize", scaleHeaderBottom);
-scaleHeaderBottom();
+observer.observe(main);
+observer.observe(document.documentElement);
+window.addEventListener("resize", scheduleScaleHeaderBottom);
+window.visualViewport?.addEventListener("resize", scheduleScaleHeaderBottom);
+scheduleScaleHeaderBottom();
